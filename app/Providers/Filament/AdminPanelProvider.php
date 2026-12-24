@@ -32,13 +32,14 @@ class AdminPanelProvider extends PanelProvider
             ->path('/')
             ->viteTheme('resources/css/filament/admin/theme.css')
             ->login(Login::class)
-            ->brandLogo(fn() => view('filament.widgets.brand'))
+            ->brandLogo(fn () => view('filament.widgets.brand'))
+            ->brandLogoHeight('2rem')
             ->favicon(asset('images/logo.png'))
             ->sidebarFullyCollapsibleOnDesktop()
             ->sidebarWidth('19rem')
             ->colors([
                 'primary' => Color::Cyan,
-                ])
+            ])
             ->discoverResources(in: app_path('Filament/Resources'), for: 'App\Filament\Resources')
             ->discoverPages(in: app_path('Filament/Pages'), for: 'App\Filament\Pages')
             ->pages([

@@ -1,10 +1,16 @@
-<div class="flex items-center gap-x-3">
-    <!-- Logo Brand -->
-    <img src="{{ asset('images/logo.png') }}" class="fi-logo-light" alt="Logo">
-    <img src="{{ asset('images/logo-dark.png') }}" class="fi-logo-dark" alt="Logo">
+<div class="flex items-center gap-x-1.5">
+    <img
+        src="{{ asset('images/logo.png') }}"
+        alt="Logo INVEN KITA"
+        class="h-8 w-8 shrink-0 object-contain dark:hidden"
+    >
+    <img
+        src="{{ asset('images/logo-dark.png') }}"
+        alt="Logo INVEN KITA"
+        class="hidden h-8 w-8 shrink-0 object-contain dark:block"
+    >
 
-    <!-- Nama Brand -->
-    <span class="text-lg font-bold tracking-tight text-gray-950 dark:text-white">
+    <span class="text-lg font-bold leading-none tracking-tight text-gray-950 dark:text-white">
         INVEN KITA
     </span>
 </div>
