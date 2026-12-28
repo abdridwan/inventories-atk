@@ -6,6 +6,7 @@ use App\Enums\UserRole;
 use App\Models\User;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\Hash;
 
 class DatabaseSeeder extends Seeder
 {
@@ -17,17 +18,26 @@ class DatabaseSeeder extends Seeder
     public function run(): void
     {
         // Akun default untuk pengujian role Admin dan Pegawai (password: "password").
-        User::factory()->admin()->create([
-            'name' => 'Administrator',
-            'username' => 'admin',
-            'email' => 'admin@bps.go.id',
-        ]);
+        User::updateOrCreate(
+            ['username' => 'admin'],
+            [
+                'name' => 'Administrator',
+                'email' => 'admin@bps.go.id',
+                'password' => Hash::make('password'), // sesuaikan dengan password default di UserFactory
+                'role' => UserRole::Admin, // sesuaikan dengan state ->admin() di UserFactory
+                'email_verified_at' => now(),
+            ]
+        );
 
-        User::factory()->create([
-            'name' => 'Pegawai Contoh',
-            'username' => 'pegawai',
-            'email' => 'pegawai@bps.go.id',
-            'role' => UserRole::User,
-        ]);
+        User::updateOrCreate(
+            ['username' => 'pegawai'],
+            [
+                'name' => 'Pegawai Contoh',
+                'email' => 'pegawai@bps.go.id',
+                'password' => Hash::make('password'),
+                'role' => UserRole::User,
+                'email_verified_at' => now(),
+            ]
+        );
     }
 }
