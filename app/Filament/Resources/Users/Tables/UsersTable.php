@@ -4,6 +4,7 @@ namespace App\Filament\Resources\Users\Tables;
 
 use App\Enums\UserRole;
 use App\Models\User;
+use Filament\Actions\Action;
 use Filament\Actions\DeleteAction;
 use Filament\Actions\EditAction;
 use Filament\Tables\Columns\IconColumn;
@@ -19,6 +20,9 @@ class UsersTable
     public static function configure(Table $table): Table
     {
         return $table
+            ->extraAttributes(['class' => 'table-toolbar-split'])
+            ->searchPlaceholder('Cari nama, username, atau email...')
+            ->filtersTriggerAction(fn (Action $action): Action => $action->button()->label('Filter'))
             // Preload status relasi agar pengecekan tombol Delete bebas N+1 query.
             ->modifyQueryUsing(fn (Builder $query): Builder => $query->withExists(['request_items', 'logs']))
             ->columns([
@@ -53,13 +57,16 @@ class UsersTable
             ->filters([
                 SelectFilter::make('role')
                     ->label('Peran')
+                    ->placeholder('Semua Peran')
                     ->options(UserRole::class),
                 TernaryFilter::make('is_active')
                     ->label('Status Akun')
+                    ->placeholder('Semua Status')
                     ->trueLabel('Aktif')
                     ->falseLabel('Nonaktif'),
             ])
             ->recordActionsColumnLabel(new HtmlString('<span style="display: block; width: 100%; text-align: center;">Aksi</span>'))
+            ->recordActionsAlignment('center')
             ->recordActions([
                 EditAction::make(),
                 DeleteAction::make()

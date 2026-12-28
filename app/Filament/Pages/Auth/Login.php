@@ -28,10 +28,19 @@ class Login extends BaseLogin
     {
         return TextInput::make('login')
             ->label('Username atau Email')
+            ->placeholder('Masukkan username atau email')
             ->required()
             ->autocomplete('username')
             ->autofocus()
             ->extraInputAttributes(['tabindex' => 1]);
+    }
+
+    protected function getPasswordFormComponent(): Component
+    {
+        /** @var TextInput $component */
+        $component = parent::getPasswordFormComponent();
+
+        return $component->placeholder('Masukkan password');
     }
 
     /**

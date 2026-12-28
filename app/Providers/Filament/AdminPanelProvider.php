@@ -14,6 +14,7 @@ use Filament\Support\Colors\Color;
 use Filament\View\PanelsRenderHook;
 use Filament\Widgets\AccountWidget;
 use Filament\Widgets\FilamentInfoWidget;
+use Illuminate\Contracts\View\View;
 use Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse;
 use Illuminate\Cookie\Middleware\EncryptCookies;
 use Illuminate\Foundation\Http\Middleware\PreventRequestForgery;
@@ -35,7 +36,7 @@ class AdminPanelProvider extends PanelProvider
             ->brandLogo(fn () => view('filament.widgets.brand'))
             ->brandLogoHeight('2rem')
             ->favicon(asset('images/logo.png'))
-            ->sidebarFullyCollapsibleOnDesktop()
+            ->sidebarCollapsibleOnDesktop()
             ->sidebarWidth('19rem')
             ->colors([
                 'primary' => Color::Cyan,
@@ -76,15 +77,22 @@ class AdminPanelProvider extends PanelProvider
                         .table-toolbar-split .fi-ta-header-toolbar > :nth-child(2) {
                             margin-inline-start: 0 !important;
                             width: 100%;
-                            justify-content: space-between;
+                            flex-wrap: wrap;
+                            row-gap: 0.75rem;
                         }
 
                         .table-toolbar-split .fi-ta-search-field {
                             flex: 1 1 260px;
                             max-width: 360px;
+                            margin-inline-end: auto;
                         }
                     </style>
                 HTML),
+            )
+            // Kartu profil akun di bagian bawah sidebar (adaptif untuk mode terbuka maupun icon rail).
+            ->renderHook(
+                PanelsRenderHook::SIDEBAR_FOOTER,
+                fn (): View => view('filament.widgets.sidebar-profile'),
             );
     }
 }

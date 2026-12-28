@@ -35,6 +35,9 @@ class RequestItemsTable
     public static function configure(Table $table): Table
     {
         return $table
+            ->extraAttributes(['class' => 'table-toolbar-split'])
+            ->searchPlaceholder('Cari kode, pengaju, barang, keperluan...')
+            ->filtersTriggerAction(fn (Action $action): Action => $action->button()->label('Filter'))
             ->modifyQueryUsing(
                 fn (Builder $query): Builder => $query->with(['user', 'reviewer', 'details.item.master_item'])
             )
@@ -117,6 +120,7 @@ class RequestItemsTable
             ->filters([
                 SelectFilter::make('status')
                     ->label('Status')
+                    ->placeholder('Semua Status')
                     ->options(RequestStatus::class),
                 Filter::make('requested_date')
                     ->label('Tanggal Kebutuhan')
